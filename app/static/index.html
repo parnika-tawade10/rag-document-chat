@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>RAG Document Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="RAG Document Chat home">
+        <span class="brand-mark">R</span>
+        <span>RAG / DOCS</span>
+      </a>
+      <div class="topbar-meta">
+        <span class="status-dot"></span>
+        <span>LOCAL WORKSPACE</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="intro-row">
+        <div>
+          <p class="eyebrow">DOCUMENT INTELLIGENCE <span>01</span></p>
+          <h1>Ask your documents<br><em>better questions.</em></h1>
+        </div>
+        <p class="intro-copy">Upload source material, then explore grounded answers with the exact passages that informed them.</p>
+      </section>
+
+      <section class="content-grid">
+        <aside class="library-panel panel">
+          <div class="panel-heading">
+            <div>
+              <p class="section-label">YOUR LIBRARY</p>
+              <h2>Documents <span id="document-count">0</span></h2>
+            </div>
+            <button class="icon-button" id="refresh-documents" type="button" title="Refresh documents" aria-label="Refresh documents">↻</button>
+          </div>
+
+          <label class="drop-zone" id="drop-zone" for="file-input">
+            <input id="file-input" type="file" accept="application/pdf,.pdf">
+            <span class="upload-symbol">+</span>
+            <strong>Drop a PDF here</strong>
+            <span>or click to browse</span>
+          </label>
+          <p class="upload-note" id="upload-status">PDF files only</p>
+
+          <div class="library-list" id="document-list">
+            <div class="empty-state">Your uploaded documents will appear here.</div>
+          </div>
+        </aside>
+
+        <section class="chat-panel panel">
+          <div class="chat-header">
+            <div>
+              <p class="section-label">GROUNDED CONVERSATION</p>
+              <h2>Ask the archive</h2>
+            </div>
+            <span class="model-badge">GEMINI / RAG</span>
+          </div>
+
+          <div class="conversation" id="conversation">
+            <div class="welcome-message">
+              <span class="message-index">START HERE</span>
+              <h3>What should we look for?</h3>
+              <p>Ask for a summary, compare ideas, or find a specific detail. Answers are drawn only from the documents you upload.</p>
+              <div class="prompt-examples">
+                <button type="button" data-question="What are the key points in these documents?">Key points</button>
+                <button type="button" data-question="Give me a concise summary of this document.">Summarize</button>
+                <button type="button" data-question="What evidence supports the main argument?">Find evidence</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="composer-wrap">
+            <div class="scope-row">
+              <label for="document-filter">SEARCHING</label>
+              <select id="document-filter">
+                <option value="">All documents</option>
+              </select>
+            </div>
+            <form class="composer" id="chat-form">
+              <textarea id="question-input" rows="2" placeholder="Ask a question about your documents..." required></textarea>
+              <button class="send-button" type="submit" aria-label="Send question" title="Send question">→</button>
+            </form>
+            <p class="composer-hint">Answers include source passages for verification.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer class="footer"><span>RAG DOCUMENT CHAT</span><span>PRIVATE BY DEFAULT / RUNS ON YOUR MACHINE</span></footer>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
