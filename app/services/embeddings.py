@@ -9,3 +9,7 @@ def get_embeddings_model():
         model="models/gemini-embedding-001",
         google_api_key=settings.GOOGLE_API_KEY,
     )
+
+
+
+
